@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5号线总结</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(120deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff8c00, #ffd700);
+        }
+        
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            font-weight: 600;
+        }
+        
+        .notes-list {
+            list-style-type: none;
+        }
+        
+        .note-item {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .note-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .note-item:hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(0deg, #e74c3c, #f39c12);
+        }
+        
+        .note-item strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            background: linear-gradient(120deg, rgba(255,200,200,0.2), rgba(255,230,230,0.2));
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .important-note {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            border-left: 4px solid #ffc107;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-note {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-left: 4px solid #f44336;
+        }
+        
+        /* 图片样式优化 - 垂直排列 */
+        .image-container {
+            margin: 35px 0;
+            text-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .image-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-wrapper {
+            position: relative;
+            display: block;
+            width: 100%;
+            border: 3px solid white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-wrapper img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover img {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 0 0 10px 10px;
+            margin-top: -3px;
+            position: relative;
+        }
+        
+        .image-caption::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff8c00, #ffd700);
+        }
+        
+        .image-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 40px 0;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .image-description {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+            padding: 0 15px;
+            text-align: center;
+        }
+        
+        .section-with-images {
+            margin-bottom: 50px;
+        }
+        
+        /* 确保在所有屏幕尺寸下都是垂直排列 */
+        @media (min-width: 769px) {
+            .image-grid {
+                flex-direction: column;
+            }
+            
+            .image-container {
+                width: 100%;
+                max-width: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>5号线总结</h1>
+        </div>
+        
+        <div class="content">
+            <h2 class="section-title">模具门壳注意点</h2>
+            <ul class="notes-list">
+                <li class="note-item">模具门壳注意点：<span class="highlight">565冻门下脚料300一定要清理，否则会压料</span></li>
+                <li class="note-item">排查门壳压印压膜的时候，<span class="highlight">上模和下模都要看看，不要只排查一处</span>。</li>
+                <li class="note-item">562冻门三序中置台<span class="highlight">记得下降，干别的型号记得升上去，三号中置站一定记得升起或下降！！</span></li>
+                <li class="note-item">注意门壳不一定定位合适就好，<span class="highlight">可能左右没有翻边</span>。比较明显的是<span class="highlight">压东西方向定位</span>。</li>
+                <li class="note-item"><span class="highlight">每一车都要用卡池量尺寸，注意端盖装配效果</span>。</li>
+                <li class="note-item important-note">干洱海400后背板，<span class="highlight">自动换模要屏蔽四序，在冲床设定里关闭四序冲床</span>，干完后背板<span class="highlight">记得把四序冲床打开</span>。</li>
+                <li class="note-item">单个冲床压，<span class="highlight">立式操作台要播到原点归零</span></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <h2 class="section-title">常见故障原因及解决办法</h2>
+            <ul class="notes-list">
+                <li class="note-item warning-note">机械手故障后背板容易<span class="highlight">挤料</span>，即多张板卡在第一个中置台，原因是：<span class="highlight">上料没有靠北，后背板料一定要靠北</span>。</li>
+                <li class="note-item">如果遇到操作台无法回归原点，<span class="highlight">看看是不是换模开关没有关</span>。</li>
+                <li class="note-item warning-note">洱海400换模具注意<span class="highlight">料斗别挡</span>，<span class="highlight">挡着下夹模器会导致自动换模失败</span>。</li>
+            </ul>
+        </div>
+        
+        <div class="content section-with-images">
+            <h2 class="section-title">伺服电机调整策略</h2>
+            <ul class="notes-list">
+                <li class="note-item">手提式操作台，3#对中输出带，挡料工作位。</li>
+            </ul>
+            
+            <div class="image-grid">
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/libingethub/picx-images-hosting@master/1.5mof0xh6q2.webp" alt="伺服电机调整示意图1" loading="lazy">
+                    </div>
+                    <div class="image-caption">图1：中置台伺服调整位置</div>
+                    <div class="image-description">中置台伺服调整策略示意图</div>
+                </div>
+                
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/libingethub/picx-images-hosting@master/2.b9ig7v423.webp" alt="伺服电机调整示意图2" loading="lazy">
+                    </div>
+                    <div class="image-caption">图2：拍料位调整位置</div>
+                    <div class="image-description">拍料位调整策略（南面前拍料位，背面后拍料）</div>
+                </div>
+            </div>
+            
+            <ul class="notes-list">
+                <li class="note-item">拍料位调整策略：<span class="highlight">南面的叫前拍料位，背面的叫后拍料，调整策略同C、D轴策略</span>。</li>
+            </ul>
+        </div>
+        
+        <div class="content section-with-images">
+            <h2 class="section-title">板材位置放置基准</h2>
+            <ul class="notes-list">
+                <li class="note-item important-note"><span class="highlight">562藏、562冻、洱海400后背板都靠北侧</span>。</li>
+                <li class="note-item">366放置：</li>
+            </ul>
+            
+            <div class="image-grid">
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/libingethub/picx-images-hosting@master/3.4xv5gwtnpq.webp" alt="板材放置基准示意图1" loading="lazy">
+                    </div>
+                    <div class="image-caption">图3：366北面放置基准</div>
+                    <div class="image-description">北面以蓝线为基准（磁铁南面第五排螺丝）</div>
+                </div>
+                
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/libingethub/picx-images-hosting@master/4.60uursphld.webp" alt="板材放置基准示意图2" loading="lazy">
+                    </div>
+                    <div class="image-caption">图4：366南面放置基准</div>
+                    <div class="image-description">南面以虚线为基准（磁铁以北第六排）</div>
+                </div>
+            </div>
+            
+            <ul class="notes-list">
+                <li class="note-item">北面以<span class="highlight">蓝线为基准即磁铁南面第五排螺丝</span>。</li>
+                <li class="note-item">南面以<span class="highlight">虚线为基准，磁铁以北第六排</span></li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 5号线生产总结文档 | 优化排版版本</p>
+        </div>
+    </div>
+</body>
+</html>
